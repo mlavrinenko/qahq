@@ -2,7 +2,11 @@
 
 #show: task.with(
   title: "Get jscpd's flake building upstream",
-  status: proposed(2026, 10, 11),
+  status: done(
+    2026,
+    11,
+    24,
+  )[upstream fixed it itself in kucherenko/jscpd#1272, so the branch was never posted],
 )
 
 == Problem
@@ -27,3 +31,7 @@ id = "flake-builds"
 reached = "github:kucherenko/jscpd#<pr>"
 in = { tags = "v*.*.*" }
 ```
+
+== Outcome
+
+Upstream shipped both fixes in kucherenko/jscpd#1272, released in v5.4.3: `buildDepsOnly` keeps the workspace's `paste` shim, and the source is the whole `rust/` folder. `nix build github:kucherenko/jscpd/v5.4.3` passes and prints 5.4.3 (checked 2026-11-24), so `flake.nix` points there and `canibump.toml` drops the `jscpd-fork` and `jscpd-fork-classes` blockers. The fork's json `classes`, `--new-only` and `--merge-baseline` went with it: no upstream release carries them.
