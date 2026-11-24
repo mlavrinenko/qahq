@@ -13,14 +13,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their pins already agree, so a consumer's copy of `flake.lock` drops from
   54 to 33 nodes. `canibump.toml`'s `nix-sparse-lock-files` tracks the Nix
   fix that would remove the workaround.
+- `jscpd` comes from upstream again, so the fork is gone. `canibump.toml`
+  drops its `jscpd-fork` and `jscpd-fork-classes` blockers;
+  `nix-sparse-lock-files` is the only one left.
 
 ### Updated
 
 - `canibump` 087275b0d → 023888b4d.
 - `ejectest` v0.5.0 → 0751574e4.
+- `jscpd` v5.4.1-nix.2 → v5.4.3, upstream's own tag. Its #1272 builds the
+  flake again: `buildDepsOnly` keeps the workspace's `paste` shim, and the
+  source is the whole `rust/` folder, so the files the crates include at
+  compile time are there. The fork's json `classes`, `--new-only` and
+  `--merge-baseline` have no upstream release, so they go with it. A re-lock
+  takes upstream's own `fenix` pin, which warns on the deprecated
+  `stdenv.isLinux`, so `nix flake update jscpd/fenix` puts a current one back.
 - `linecop` v0.8.0 → v0.8.1.
-- `mindtape` v0.3.1 → v0.5.0. Its release embeds `@local/mindtape:0.4.0`,
-  so the task files' imports move from `0.3.0` to `0.4.0` with it.
+- `mindtape` v0.3.1 → 3e83adeac, 20 commits past v0.6.0. Discovery asks Git
+  which files are tasks, `[[on.add]]` fills a new task and picks its
+  directory, `mt config show --resolved` prints the config `mt` uses, and
+  `mt explain` retires in its favour. The task files keep importing
+  `@local/mindtape:0.3.0`, which the release still ships.
 - `mmz` v0.12.1 → 1cb9d66ec.
 - `outdatty` v0.9.0 → 0d54ea93b.
 
