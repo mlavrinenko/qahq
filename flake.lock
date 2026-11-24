@@ -277,11 +277,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795268451,
-        "narHash": "sha256-iRyqNrVBb7iRcEC/fXCzyvFoSNOFqzSFX0UhoaGmfOM=",
+        "lastModified": 1795549398,
+        "narHash": "sha256-HPIfF3R7JGe9hkc5K6+vmrxFjDJrVtc3hDl15w1lzHY=",
         "owner": "mlavrinenko",
         "repo": "mindtape",
-        "rev": "3e83adeacc19b09b3cdedfc7acc89645d007c2e2",
+        "rev": "8a6a90d46510b15efd848555ce51da6e821ad5a2",
         "type": "github"
       },
       "original": {
