@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   takes upstream's own `fenix` pin, which warns on the deprecated
   `stdenv.isLinux`, so `nix flake update jscpd/fenix` puts a current one back.
 - `linecop` v0.8.0 → v0.8.1.
-- `mindtape` v0.3.1 → 8a6a90d46, 63 commits past v0.6.0. Discovery asks Git
+- `mindtape` v0.3.1 → c08a1abf4, 145 commits past v0.6.0. Discovery asks Git
   which files are tasks, `[[on.add]]` fills a new task and picks its
   directory, `mt config show --resolved` prints the config `mt` uses, and
   `mt explain` retires in its favour. The `mindtape:tasks` pack refuses an
