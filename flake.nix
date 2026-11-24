@@ -11,14 +11,11 @@
     # consistent.
 
     # Third-party.
-    # v5.4.1 plus the fork's flake fixes and its json `classes`,
-    # `--new-only` and `--merge-baseline`, until an upstream tag both carries
-    # them and builds (canibump.toml, jscpd-fork). A current fenix, as
-    # upstream's pin uses the deprecated stdenv.isLinux.
-    # canibump:jscpd-fork
-    # canibump:jscpd-fork-classes
+    # Upstream's own tag: v5.4.3 builds the flake again (kucherenko/jscpd#1272),
+    # so no fork. A current fenix, as upstream's pin uses the deprecated
+    # stdenv.isLinux.
     jscpd = {
-      url = "github:mlavrinenko/jscpd/v5.4.1-nix.2";
+      url = "github:kucherenko/jscpd/v5.4.3";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

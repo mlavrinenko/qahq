@@ -81,11 +81,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1793101960,
-        "narHash": "sha256-0xK5XzBOt/+FnKl4E70KXv+Chl8FLxL0qOYAeHKUn1Y=",
+        "lastModified": 1795455967,
+        "narHash": "sha256-1tSiU6ywNrULP/t1kfE75dQS6UctbnurVeAyM/22mxA=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "dec0a3fee20fbe567c75362e1a527387b3d4a2c3",
+        "rev": "ceca54d1de1c8d7c3b2ecd9fd8c3ff24ba057cee",
         "type": "github"
       },
       "original": {
@@ -227,16 +227,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793138713,
-        "narHash": "sha256-n7wjIeBXExlPWu16sHOEkQqPrnakcsUtKp3pmTuqYg0=",
-        "owner": "mlavrinenko",
+        "lastModified": 1794118873,
+        "narHash": "sha256-ltvWxSJvnnCeRYozMPujFRQy2ADCiGbayzaHiacTEbw=",
+        "owner": "kucherenko",
         "repo": "jscpd",
-        "rev": "8d4a62fb6f2a8b9a9df8aa43c607dd95392cda35",
+        "rev": "b82d84186389590fed0813d005391f3b8147dcfa",
         "type": "github"
       },
       "original": {
-        "owner": "mlavrinenko",
-        "ref": "v5.4.1-nix.2",
+        "owner": "kucherenko",
+        "ref": "v5.4.3",
         "repo": "jscpd",
         "type": "github"
       }
@@ -517,11 +517,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1792978122,
-        "narHash": "sha256-YkKF34Xj+QtCNeP9UerHLnApVn1DfFPHj7OK7iuJfZE=",
+        "lastModified": 1795329345,
+        "narHash": "sha256-hZfnhkmliBbx1rw19SpSMNXJ+BxdhAeYy2L3/Iz33q4=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "6ee6a51fd4023ad4c02df40d2d8b729640ea6aa3",
+        "rev": "37721d141370e0904033f7fc3a3abe11c446c4c1",
         "type": "github"
       },
       "original": {

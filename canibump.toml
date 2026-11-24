@@ -2,33 +2,10 @@
 # Upstream fixes this repo's workarounds wait on. `just canibump` says which
 # can go. Add a blocker whenever a comment explains a workaround.
 
-# The follow map is a workaround, so its site needs a marker; the same goes
-# for the jscpd fork. tasks/ carries upstream links of its own, so scan only
-# the flake.
+# The follow map is a workaround, so its site needs a marker. tasks/ carries
+# upstream links of its own, so scan only the flake.
 [scan]
 paths = ["flake.nix"]
-
-# flake.nix pins jscpd to a fork tag: v5.4.1 plus the two flake fixes of the
-# fork's fix/nix-build branch. A tag that carries them is not enough: canibump
-# cannot check "builds".
-[[blocker]]
-id = "jscpd-fork"
-note = "flake.nix: point jscpd back at github:kucherenko/jscpd and drop the fork, once `nix build github:kucherenko/jscpd/<tag>` succeeds"
-# 641c035 is the branch's last commit. Upstream keeps it only if the PR lands
-# as a merge commit, so wait on the PR once it is posted
-# (tasks/get-jscpds-flake-building-upstream.typ).
-reached = "github:kucherenko/jscpd@641c0354"
-# `v*.*.*`, not `v*`: upstream force-pushes a moving major tag (`v5`).
-in = { tags = "v*.*.*" }
-
-# The fork's tag also carries three features Mindtape's jscpd gate reads, so
-# the fork stays until upstream ships them too: the json report's `classes`
-# (this blocker), and `--new-only` and `--merge-baseline`, which no upstream
-# issue asks for yet.
-[[blocker]]
-id = "jscpd-fork-classes"
-note = "flake.nix: the jscpd fork carries clone classes in the json report; drop the fork only once upstream does"
-state = "github:kucherenko/jscpd#1000"
 
 # qahq takes each tool as a flake input, so a consumer copies every tool's
 # inputs, including ones only its dev shell uses. Nix has no dev-only inputs
