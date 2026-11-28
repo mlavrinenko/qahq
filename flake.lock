@@ -249,14 +249,15 @@
         "naersk": "naersk",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "tola": []
       },
       "locked": {
-        "lastModified": 1793137774,
-        "narHash": "sha256-DGK992LPpi0JJJqmzBdKdGw9jN9CRcL6WLNkEWe4bns=",
+        "lastModified": 1795882293,
+        "narHash": "sha256-rzNlvvRFuyDRKnA6zjtBxtZAZWZRCi9Voc3ljgF1oBk=",
         "owner": "mlavrinenko",
         "repo": "linecop",
-        "rev": "0e3a45c7b7a253b3cbad03a8a74a73b068401320",
+        "rev": "19399806d052c2ee7d0e8fd632e467432ab88631",
         "type": "github"
       },
       "original": {

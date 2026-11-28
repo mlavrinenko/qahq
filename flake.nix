@@ -71,6 +71,10 @@
           inputs.fenix.follows = "";
         };
         flake-utils.follows = "flake-utils";
+        # The docs site's generator, used only by linecop's dev shell. Its own
+        # lock pins it, so following it here would copy a second nixpkgs and
+        # rust-overlay into every consumer for a build nothing here runs.
+        tola.follows = "";
       };
     };
     # Its dev shell's inputs sit in a flake-parts partition of their own, so
