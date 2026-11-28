@@ -28,7 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--merge-baseline` have no upstream release, so they go with it. A re-lock
   takes upstream's own `fenix` pin, which warns on the deprecated
   `stdenv.isLinux`, so `nix flake update jscpd/fenix` puts a current one back.
-- `linecop` v0.8.0 → v0.8.1.
+- `linecop` v0.8.0 → v0.9.1. Config v1 replaces the old shape with no
+  migration: `limits` becomes `default` plus `restrictions` and `rules`,
+  `overrides` entries become a `groups` selector and a `rules` entry, and
+  `comment`/`comments` become `comment-block`/`comment-lines`. `explain`
+  prints the caps a file resolves to, `--top N` ranks the files with the
+  least headroom, and `--limit`/`--ignore` append rules from the CLI. Every
+  cap takes a per-measure `message`, `scopes.<name>` defines a custom
+  measure, and an omitted `version` defaults to 1. The repo also ships a
+  composite GitHub Action that installs the matching binary and annotates
+  the report.
 - `mindtape` v0.3.1 → c08a1abf4, 145 commits past v0.6.0. Discovery asks Git
   which files are tasks, `[[on.add]]` fills a new task and picks its
   directory, `mt config show --resolved` prints the config `mt` uses, and
