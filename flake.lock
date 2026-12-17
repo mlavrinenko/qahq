@@ -278,11 +278,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795552965,
-        "narHash": "sha256-dYL68xPHz8iAvF3/4IJ2//hZB0hiXeVuwfjbH/BixWA=",
+        "lastModified": 1796325208,
+        "narHash": "sha256-XMB40Va9thCeUvqtUmfjqF1Jc3e1LktxtlnPXBx3a5E=",
         "owner": "mlavrinenko",
         "repo": "mindtape",
-        "rev": "c08a1abf4f6f1b9a9d3f7f19146e12449789fffe",
+        "rev": "d85ebb86f231556dd45c7b68b38f7c8e6700414a",
         "type": "github"
       },
       "original": {
@@ -304,11 +304,11 @@
         "tola": "tola_2"
       },
       "locked": {
-        "lastModified": 1794167770,
-        "narHash": "sha256-7S7Cmao3mTKoZUSUnTRQCVoXPli/i5XTw4KFq+mAp0A=",
+        "lastModified": 1797502033,
+        "narHash": "sha256-DA+prnaOlRIdEPxVtMsEP/MpMrt72LxVf8+GQD4p//I=",
         "owner": "mlavrinenko",
         "repo": "mmz",
-        "rev": "1cb9d66eca77686c2736371513f3fcc8d6ee066f",
+        "rev": "f7f893771d2a5ea5b0bca6e817a840de0a6b7212",
         "type": "github"
       },
       "original": {
