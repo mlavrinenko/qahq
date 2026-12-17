@@ -37,6 +37,8 @@ just build <tool>      # one tool (defaults to the bundle)
 just run <tool> ...    # smoke-test a binary
 just bump              # refresh the first-party tool inputs, check, commit the lock
 just bump-all          # same for every input (nixpkgs, fenix, ...)
+just release           # changelog, release commit, CI gate, tag, GitHub Release
+just release 0.12.3    # same, with an explicit version (default: next minor)
 ```
 
 Input bumps need no tag: consumers track `main`. Tags mark changelog

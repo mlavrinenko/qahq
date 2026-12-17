@@ -105,6 +105,13 @@ a `qahq` input. Then name it in the `outputs` pattern and in `firstParty`.
 `checks.lint`, so dead code, an input nothing uses or a formatting slip fails
 the gate here and in CI.
 
+Cut a release with `just release` (or `just release 0.12.3` for an explicit
+version; the default bumps the minor part of the last tag). It fills the
+`Unreleased` changelog from first-party tool bumps when empty, commits
+`docs: release <version>`, pushes main, waits for CI to pass on that commit,
+pushes the `v<version>` tag, and waits for the Release workflow to publish the
+GitHub Release from the changelog section.
+
 ## License
 
 MIT. See `LICENSE-MIT`.

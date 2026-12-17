@@ -1,0 +1,49 @@
+name: Release
+
+# `just release` tags a CI-green main commit. The tag push publishes the GitHub
+# Release, with the matching CHANGELOG section as its body.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+# Actions pinned: first-party to immutable release tags, third-party to commit
+# SHAs. Bump with Dependabot's `github-actions` ecosystem.
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.3
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          notes=$(mktemp)
+          trap 'rm -f "$notes"' EXIT
+          awk -v ver="$version" '
+            index($0, "## [" ver "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { lines[++n] = $0 }
+            END {
+              start = 1
+              while (start <= n && lines[start] ~ /^[[:space:]]*$/) start++
+              while (n >= start && lines[n] ~ /^[[:space:]]*$/) n--
+              for (i = start; i <= n; i++) print lines[i]
+            }
+          ' CHANGELOG.md > "$notes"
+          if [ ! -s "$notes" ]; then
+            echo "::error::CHANGELOG.md has no section for $tag"
+            exit 1
+          fi
+          gh release create "$tag" --title "$tag" --notes-file "$notes" --verify-tag
