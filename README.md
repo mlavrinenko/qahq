@@ -1,10 +1,26 @@
 # qahq
 
-Quality-assurance headquarters. One flake that packages the lint/QA CLI tools,
-so each project wires a single input instead of copy-pasting `fetchCrate`/`naersk`
-blocks and juggling four or five tool inputs.
+**Retired.** This flake is frozen so existing `flake.lock` files can still
+fetch their pinned revisions. New tool releases do not require a qahq bump.
 
-## Tools
+## Migration
+
+For new consumers, take each tool directly from its own flake. For example,
+replace `qahq.packages.${system}.mmz` with `mmz.packages.${system}.default`
+and add `inputs.mmz.url = "github:mlavrinenko/mmz"`. Keep upstream build pins
+intact. For development tools, put the input in the `nix/dev` partition and
+update it with `nix flake update --flake ./nix/dev mmz`. The root lock then
+stays independent of the tools used to develop the application.
+
+The replacement cache is `cachix use mlavrinenko`. A cache miss builds from
+source. The bundle and legacy cache instructions below are for existing pins.
+
+For `cargo-crap`, use `github:mlavrinenko/cargo-crap-nix`. For `jscpd`,
+use `github:kucherenko/jscpd`. Both expose `packages.${system}.default`.
+First-party publishers use the [shared workflow](https://github.com/mlavrinenko/.github).
+Consumers do not need a token.
+
+## Historical bundle
 
 | Tool | Party | Source | Purpose |
 |---|---|---|---|
@@ -15,7 +31,7 @@ blocks and juggling four or five tool inputs.
 | `mmz` | first | `github:mlavrinenko/mmz` | memoized command runner |
 | `outdatty` | first | `github:mlavrinenko/outdatty` | catches outdated artifacts via a dependency graph and content hashes |
 | `cargo-crap` | third | crates.io, vendored in `pkgs/` | CRAP change-risk metric gate |
-| `jscpd` | third | `github:mlavrinenko/jscpd` fork of its flake | copy/paste detector |
+| `jscpd` | third | `github:kucherenko/jscpd/v5.4.3` | copy/paste detector |
 
 First-party tools are ours. Each comes from its own flake, and its name sits in
 `firstParty` in `flake.nix`. `just bump` and `just changelog` read that list.
